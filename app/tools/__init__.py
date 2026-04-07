@@ -1,0 +1,52 @@
+"""
+__init__.py — Aggregate all TV3 agent tools into unified schema and function dicts.
+
+Exports:
+    ALL_TOOL_SCHEMAS  — list of OpenAI function-calling tool schema dicts
+    ALL_TOOL_FUNCTIONS — dict mapping tool name -> callable
+"""
+
+from .docs import TOOL_FUNCTIONS as DOCS_FN, TOOL_SCHEMAS as DOCS_SCHEMAS
+from .live_monitor import TOOL_FUNCTIONS as LIVE_MONITOR_FN, TOOL_SCHEMAS as LIVE_MONITOR_SCHEMAS
+from .calls import TOOL_FUNCTIONS as CALL_FN, TOOL_SCHEMAS as CALL_SCHEMAS
+from .recordings import TOOL_FUNCTIONS as RECORDING_FN, TOOL_SCHEMAS as RECORDING_SCHEMAS
+from .codecs import TOOL_FUNCTIONS as CODEC_FN, TOOL_SCHEMAS as CODEC_SCHEMAS
+from .inmates import TOOL_FUNCTIONS as INMATE_FN, TOOL_SCHEMAS as INMATE_SCHEMAS
+from .contacts import TOOL_FUNCTIONS as CONTACT_FN, TOOL_SCHEMAS as CONTACT_SCHEMAS
+from .users import TOOL_FUNCTIONS as USER_FN, TOOL_SCHEMAS as USER_SCHEMAS
+from .reports import TOOL_FUNCTIONS as REPORT_FN, TOOL_SCHEMAS as REPORT_SCHEMAS
+from .file_search import TOOL_FUNCTIONS as FILE_SEARCH_FN, TOOL_SCHEMAS as FILE_SEARCH_SCHEMAS
+from .code_search import TOOL_FUNCTIONS as CODE_SEARCH_FN, TOOL_SCHEMAS as CODE_SEARCH_SCHEMAS
+from .code_edit import TOOL_FUNCTIONS as CODE_EDIT_FN, TOOL_SCHEMAS as CODE_EDIT_SCHEMAS
+
+ALL_TOOL_SCHEMAS: list[dict] = (
+    DOCS_SCHEMAS
+    + LIVE_MONITOR_SCHEMAS
+    + CALL_SCHEMAS
+    + RECORDING_SCHEMAS
+    + CODEC_SCHEMAS
+    + INMATE_SCHEMAS
+    + CONTACT_SCHEMAS
+    + USER_SCHEMAS
+    + REPORT_SCHEMAS
+    + FILE_SEARCH_SCHEMAS
+    + CODE_SEARCH_SCHEMAS
+    + CODE_EDIT_SCHEMAS
+)
+
+ALL_TOOL_FUNCTIONS: dict = {
+    **DOCS_FN,
+    **LIVE_MONITOR_FN,
+    **CALL_FN,
+    **RECORDING_FN,
+    **CODEC_FN,
+    **INMATE_FN,
+    **CONTACT_FN,
+    **USER_FN,
+    **REPORT_FN,
+    **FILE_SEARCH_FN,
+    **CODE_SEARCH_FN,
+    **CODE_EDIT_FN,
+}
+
+__all__ = ["ALL_TOOL_SCHEMAS", "ALL_TOOL_FUNCTIONS"]
